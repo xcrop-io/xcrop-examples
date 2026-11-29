@@ -1,0 +1,10 @@
+{
+  "name": "xcrop-examples-js",
+  "private": true,
+  "type": "module",
+  "description": "Runnable examples for the XCROP X/Twitter data API",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@xcrop/sdk": "^1.2.0"
+  }
+}
