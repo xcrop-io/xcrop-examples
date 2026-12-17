@@ -37,7 +37,7 @@ python export_followers_csv.py XDevelopers 200
 |---|---|---|---|
 | Export an account's followers to CSV | [export-followers-csv.mjs](javascript/export-followers-csv.mjs) | [export_followers_csv.py](python/export_followers_csv.py) | 1 per follower |
 | Check giveaway entries (reposted the post + follows the host) | [giveaway-check.mjs](javascript/giveaway-check.mjs) | [giveaway_check.py](python/giveaway_check.py) | 15 for the post, 1 per reposter, 50 per follow check |
-| Look up profiles by handle | [batch-profiles.mjs](javascript/batch-profiles.mjs) | | 1 per returned user |
+| Look up profiles by handle | [batch-profiles.mjs](javascript/batch-profiles.mjs) | [batch_profiles.py](python/batch_profiles.py) | 1 per returned user, minimum 10 per successful batch |
 | Get trends for one country | | [country_trends.py](python/country_trends.py) | 100 per lookup |
 | Watch a keyword and print new tweets | [keyword-monitor.mjs](javascript/keyword-monitor.mjs) | [keyword_monitor.py](python/keyword_monitor.py) | 15 per tweet returned |
 | Post stats + CSV of everyone who reposted it | [tweet-reposters.mjs](javascript/tweet-reposters.mjs) | [tweet_reposters.py](python/tweet_reposters.py) | 15 for the post, 1 per reposter |
@@ -46,6 +46,7 @@ Every call has a 10 credit minimum. Your balance is a free call: `client.account
 
 ## Notes
 
+- Run `python python/batch_profiles.py profiles.sqlite NASA ESA` to update a local SQLite table by user ID. The output separates failed lookups from unavailable accounts. Rows from earlier runs stay in the table until a successful lookup updates them
 - Run `node javascript/batch-profiles.mjs NASA ESA` from the repository root after installing the JS dependencies. It matches profiles by handle and flags missing rows. [Batch pricing and REST example](https://xcrop.io/answers/bulk-twitter-profile-lookup)
 - Run `python python/country_trends.py JP` to read Japan's current trends with the standard library. One successful lookup costs 100 credits. [Country codes and hourly sampling](https://xcrop.io/answers/twitter-trends-by-country)
 

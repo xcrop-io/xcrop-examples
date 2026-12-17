@@ -13,6 +13,6 @@ const { data } = await client.users.batch(names);
 const profiles = new Map(data.map(u => [u.username.toLowerCase(), u]));
 for (const handle of names) {
   const user = profiles.get(handle);
-  const row = user ? { handle, id: user.id, followers: user.followers_count } : { handle, missing: true };
+  const row = user ? { handle, id: user.id, followers: user.followers } : { handle, missing: true };
   process.stdout.write(JSON.stringify(row) + '\n');
 }
